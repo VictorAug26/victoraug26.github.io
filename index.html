@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas de Viagens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única de leitura, abertura com índice de regiões em grade. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#14232f; --muted:#52636f; --line:#d5dde3; --accent:#0b6b6f; --accent-ink:#ffffff; --mark:#e9a23b;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif; --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#0f1a22; --surface:#162530; --ink:#e8eef2; --muted:#9db0bc; --line:#27394604; --accent:#4cc3c7; --accent-ink:#06282a; --mark:#f0b758; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#0f1a22; --surface:#162530; --ink:#e8eef2; --muted:#9db0bc; --line:#2a3d4a; --accent:#4cc3c7; --accent-ink:#06282a; --mark:#f0b758; color-scheme:dark; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --line:#2a3d4a; } }
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:40px 18px 56px}
+header{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.kicker{font:600 13px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:700 clamp(34px,7vw,52px)/1.05 var(--f-display);margin:0 0 16px;text-wrap:balance}
+.lede{font-size:19px;color:var(--muted);margin:0;max-width:62ch}
+h2{font:700 24px/1.2 var(--f-display);margin:40px 0 14px;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;margin:16px 0 0;padding:0}
+.regions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-weight:600}
+.regions small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 15px/28px var(--f-display);text-align:center}
+.steps b{display:block;margin-bottom:2px}
+.note{border-left:4px solid var(--mark);background:var(--surface);padding:14px 16px;border-radius:0 8px 8px 0;margin-top:16px}
+.note p{margin:0}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer p{margin:0 0 6px}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Planejador de viagens em reais</p>
+    <h1>Atlas de Viagens</h1>
+    <p class="lede">Um guia para quem mora no Brasil planejar viagens ao exterior: para onde ir, quanto custa em reais e quando as passagens estão mais em conta.</p>
+  </header>
+
+  <h2>O que é</h2>
+  <p>O Atlas de Viagens junta, em um só lugar, os dados que a gente procura em dez abas diferentes antes de decidir um destino. Para cada país ele mostra os melhores pontos turísticos, os principais passeios, onde comer a comida local, o custo médio de hospedagem e uma estimativa de passagem saindo de São Paulo.</p>
+  <p>Tudo é convertido para reais, com a cotação da moeda local, e o orçamento da viagem é somado a partir do número de noites e dos gastos diários.</p>
+
+  <h2>Onde ele cobre</h2>
+  <p>São 78 destinos em 8 regiões:</p>
+  <ul class="regions">
+    <li>América do Sul<small>todos os países</small></li>
+    <li>Caribe<small>ilhas e países caribenhos</small></li>
+    <li>América do Norte<small>EUA e México</small></li>
+    <li>Europa (UE)<small>todos os países da União Europeia</small></li>
+    <li>Leste Europeu e Turquia<small>Balcãs, Cáucaso e Istambul</small></li>
+    <li>Ásia<small>China, Japão, Coreia do Sul, Tailândia, Singapura, Indonésia e Hong Kong</small></li>
+    <li>África<small>destinos de safári</small></li>
+    <li>Oceania<small>Austrália e Nova Zelândia</small></li>
+  </ul>
+
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li><b>Escolha os destinos</b>Marque os países que você quer conhecer. A lista pode ser compartilhada com quem vai viajar junto.</li>
+    <li><b>Veja o custo em reais</b>Cada país traz a cotação da moeda local, a faixa de hospedagem por noite e a passagem de referência.</li>
+    <li><b>Monte o orçamento</b>Informe noites e gasto diário. O total por destino e o total geral aparecem na hora.</li>
+    <li><b>Acompanhe as variações</b>Câmbio e passagens são atualizados todos os dias, e a página mostra o que subiu e o que caiu.</li>
+  </ol>
+
+  <div class="note">
+    <p><b>Sobre os preços.</b> São valores de referência reunidos de sites públicos de comparação, e não tarifas fechadas. O preço final de passagem e de hotel depende da data e da disponibilidade, então cada destino traz links para conferir o valor atual no site de busca antes de comprar.</p>
+  </div>
+
+  <footer>
+    <p>Projeto pessoal em desenvolvimento, sem fins de venda de passagens ou reservas.</p>
+    <p>Alguns links podem levar a sites de parceiros, e o Atlas pode receber uma comissão se você comprar por eles, sem custo extra para você.</p>
+  </footer>
+</div>
+</body>
+</html>
